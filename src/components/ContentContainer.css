@@ -1,0 +1,49 @@
+.content-container {
+  padding: 20px;
+  margin: 20px;
+  background-color: var(--color-panel-bg);
+  border-radius: var(--radius-panel);
+}
+
+.content-container__title {
+  font-family: var(--font-body);
+  font-weight: 900;
+  font-style: normal;
+  font-size: 40px;
+  margin: 10px;
+}
+
+.content-container__body .text {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  margin-left: 35px;
+  margin-right: 35px;
+  padding-left: 35px;
+  padding-right: 35px;
+  text-indent: 50px;
+  text-align: justify;
+}
+
+/* for not indented content */
+.content-container__body .special-text {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 20px;
+  margin-left: 35px;
+  margin-right: 35px;
+  padding-left: 35px;
+  padding-right: 35px;
+}
+
+@media (max-width: 600px) {
+  .content-container__body .text,
+  .content-container__body .special-text {
+    margin-left: 15px;
+    margin-right: 15px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}

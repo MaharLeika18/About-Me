@@ -1,0 +1,21 @@
+:root {
+  --color-bg: rgb(13, 17, 38);       /* page background */
+  --color-text: whitesmoke;           /* default body text */
+  --color-header-bg: rgb(6, 8, 20);  /* top nav / h1 bar */
+  --color-header-text: rgb(168, 197, 232);
+  --color-panel-bg: rgb(36, 27, 64);  /* section / card background */
+  --color-accent: rgb(124, 92, 212);   /* outlines, highlights */
+
+  --font-display: "Rubik Mono One", monospace;
+  --font-body: "Roboto", sans-serif;
+
+  --radius-panel: 25px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}

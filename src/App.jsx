@@ -89,7 +89,7 @@ function App() {
         />
       </ContentContainer>
 
-      <ContentContainer title="Credentials">
+      <ContentContainer title="Credentials & Experience">
         <CredentialsContainer
           credentials={[
             {
@@ -99,12 +99,14 @@ function App() {
             {
               name: "IC3 Digital Literacy Certification GS6 Level 1",
               issuer: "Certiport, a Pearson VUE business",
-              year: "2024"
+              year: "2024",
+              link: "https://www.credly.com/badges/7cc39191-d357-4f7e-bf3f-b0b2ef856471/public_url"
             },
             {
               name: "Information Technology Specialist in Python",
               issuer: "Certiport, a Pearson VUE business",
-              year: "2024"
+              year: "2024",
+              link: "/Python_Cert.pdf"
             },
             {
               name: "ITlympics - Database Systems",
@@ -117,13 +119,14 @@ function App() {
             {
               name: "Information Technology Specialist in Artificial Intelligence",
               issuer: "Certiport, a Pearson VUE business",
-              year: "2026"
+              year: "2026",
+              link: "/AI_Cert.pdf"
             },
           ]}
         />
       </ContentContainer>
 
-      <ContentContainer title="Projects">
+      <ContentContainer title="Projects I've Worked On">
         <div className="project-grid">
           <ProjectContainer
             title="PagePal"
@@ -161,6 +164,42 @@ function App() {
             stack={["Java", "Python", "MySQL"]}
             link=""
           />
+          <ProjectContainer
+            title="BTC vs SPX: Does Crypto Lead the Market?"
+            description="An analysis on the transactional data of BTC and SPX stocks and whether or not cryptocurrency values have any bearing on the stock market."
+            stack={["Python", "Jupyter Notebooks"]}
+            link="https://github.com/MaharLeika18/DataViz_Activities/blob/main/Final%20Project/app.py"
+          />
+          <ProjectContainer
+            title="Data Analysis on Sales Data"
+            description="A project the takes sample sales data and performs basic data cleaning, analysis, and visualization."
+            stack={["Python", "Jupyter Notebooks"]}
+            link="https://github.com/MaharLeika18/DataViz_Activities/blob/main/Lesson%204/DV_Act4_V1.ipynb"
+          />
+          <ProjectContainer
+            title="Simple Moving Average on Sales Data"
+            description="A project exploring the use of the Simple Moving Average on sample sales data and creating visualizations using it."
+            stack={["Python", "Jupyter Notebooks"]}
+            link="https://github.com/MaharLeika18/DataViz_Activities/blob/main/Lesson%205/DV_Act5_V1.ipynb"
+          />
+          <ProjectContainer
+            title="JuanMart Analytics Dashboard"
+            description="An interactive dashboard on sample sales data visualizing the regional, time-series, and categorical data."
+            stack={["PowerBI", "Python"]}
+            link="https://cdn.discordapp.com/attachments/1443950962518528040/1531529752781914314/image.png?ex=6a72c63b&is=6a7174bb&hm=8cb33126736df983ce262f6999662945f416446872e4c897335a4f81fb9d0e38"
+          />
+          <ProjectContainer
+            title="Cluster Analysis on Customer Data"
+            description="Data analysis on retail data with comprehensive customer and sales information aiming to determine if seasonal factors affect the sales of specific items."
+            stack={["Python", "Jupyter Notebooks"]}
+            link="https://github.com/MaharLeika18/Data-Mining---Python/blob/main/Final_Exam/ClusterAnalysis.ipynb"
+          />
+          <ProjectContainer
+            title="Basket Analysis on Sales Data"
+            description="A file that uses Python Apriori Association to determine products that are frequesntly bought together using sample sales data."
+            stack={["Python", "Jupyter Notebooks"]}
+            link="https://github.com/MaharLeika18/Data-Mining---Python/blob/main/Finals_Act/Association.ipynb"
+          />
         </div>
       </ContentContainer>
 
@@ -174,13 +213,7 @@ function App() {
           development, web development, cybersecurity, and many more.
         </p>
         <p className="text">
-          The main reason I took this course, however, was to gain more knowledge on Artificial
-          Intelligence and Machine Learning. When I started to learn about these tools, it was
-          obvious that they could be the building blocks of future technology. I found it
-          disappointing to know that, at the time, these tools were mostly being used to replace
-          recreational tasks that should logically be left to human hands. I think that there is
-          greater potential in automating menial or dirty jobs. So I took this course in the hopes
-          of one day being able to utilize AI and ML to create something meaningful to society.
+          I've found that I am most comfortable at working in the backend, particularly with databasing technologies. In fact, majority of the work I have contributed in the projects I was a part of were in the backend and source code. I am usually the one designing the database schema and other data-related tasks such as data processing. But I have also found a penchant for system analysis and troubleshooting issues. 
         </p>
         <br></br>
       </ContentContainer>
@@ -192,7 +225,7 @@ function App() {
           <div className="footer__links">
             <a
               className="footer__link"
-              href="https://linkedin.com/in/your-handle"
+              href="https://www.linkedin.com/in/louezethe-saldua-3644902a9/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
@@ -212,7 +245,7 @@ function App() {
 
             <a
               className="footer__link"
-              href="https://github.com/your-handle"
+              href="https://github.com/MaharLeika18"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
@@ -230,7 +263,7 @@ function App() {
 
             <a 
               className="footer__link" 
-              href="mailto:your-email@example.com" 
+              href="mailto:louezethesaldua@gmail.com" 
               aria-label="Send an email"
             >
               <svg className="footer__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -99,8 +99,8 @@ function App() {
           <ProjectContainer
             title="SenyaSabi"
             description="SenyaSabi is an interactive learning app powered by computer vision that teaches Filipino Sign Language. It uses the user's camera to predict the sign they are trying to make and evaluates their accuracy."
-            stack={["Java", "Python", "MySQL"]}
-            link=""
+            stack={["Java", "Python", "MySQL", "Mediapipe", "Tensorflow", "Tkinter"]}
+            link="https://github.com/Richalene/Senyasabi_V1"
           />
           <ProjectContainer
             title="BTC vs SPX: Does Crypto Lead the Market?"
@@ -194,11 +194,29 @@ function App() {
               year: "2025"
             },
             {
+              name: "Introduction to Cybersecurity",
+              issuer: "Cisco",
+              year: "2025",
+              link: "https://www.credly.com/badges/6cd5746e-f42a-4f40-a032-b054ff0a5e8c/public_url"
+            },
+            {
+              name: "Linux Essentials",
+              issuer: "Cisco",
+              year: "2025",
+              link: "https://www.credly.com/badges/a757655f-2940-4f13-851f-5f98c07ff468/public_url"
+            },
+            {
+              name: "Operating Systems Basics",
+              issuer: "Cisco",
+              year: "2025",
+              link: "https://www.credly.com/badges/b5908ce6-c3e9-4a24-86bc-1cb9882001c6/public_url"
+            },
+            {
               name: "Information Technology Specialist in Artificial Intelligence",
               issuer: "Certiport, a Pearson VUE business",
               year: "2026",
               link: "/AI_Cert.pdf"
-            },
+            }
           ]}
         />
       </ContentContainer>

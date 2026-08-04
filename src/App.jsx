@@ -18,7 +18,7 @@ function App() {
           <p className="intro">My name is Louezethe Ian Ilicir N. Saldua</p>
           <p className="intro-small">…but most people call me 'Loue'</p>
           <p className="text">
-            I'm a computer science student in the University of Perpetual Help System DALTA - Molino. I'm someone who loves
+            I'm a Computer Science student in the University of Perpetual Help System DALTA - Molino. I'm someone who loves
             music, games, and computers - more specifically, what's in them.
           </p>
         </div>
@@ -52,13 +52,13 @@ function App() {
         />
         <EducationContainer
           years="2021-2024"
-          course="STEM Strand · BS Computer Science with specialization in Data Science"
+          course="Science, Technology, Engineering, Mathematics (STEM) Strand"
           school="University of Perpetual Help System DALTA - Molino"
           description="After completing junior high, I relocated to Cavite to live with relatives and pursue higher education. I am currently enrolled at UPHSD, where I completed my senior high school education and am now pursuing a college degree. I chose to attend this school on the recommendation of some relatives and some other relevant factors."
         />
         <EducationContainer
           years="2023-Now"
-          course="Bachelor of Science in Computer Science with specialization in Data Science"
+          course="BS in Computer Science with specialization in Data Science"
           school="University of Perpetual Help System DALTA - Molino"
           description="And we've caught up to the present where I am currently in the fourth year of a Computer Science course. It felt like the natural course for me to take given my skillset and interests while also giving me a variety of options in terms of potential career paths."
         />

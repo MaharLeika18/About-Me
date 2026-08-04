@@ -11,7 +11,7 @@ import "./App.css";
 function App() {
   return (
     <>
-      <h1 className="site-header">Me, Myself, and I</h1>
+      <h1 className="site-header">My Portfolio</h1>
 
       <section className="intro-section">
         <div className="intro-text">
@@ -61,68 +61,6 @@ function App() {
           course="Bachelor of Science in Computer Science with specialization in Data Science"
           school="University of Perpetual Help System DALTA - Molino"
           description="And we've caught up to the present where I am currently in the fourth year of a Computer Science course. It felt like the natural course for me to take given my skillset and interests while also giving me a variety of options in terms of potential career paths."
-        />
-      </ContentContainer>
-
-      <ContentContainer title="Skills and Competencies">
-        <SkillsContainer
-          skills={[
-            {
-              icon: <CalculatorIcon/>,
-              title: "Mathematical Skills",
-              description:
-                "From first grade of elementary to tenth grade of junior high, I had been the consistent champion in the division level Metrobank Math Competitions. These experiences helped develop the basic skills that will be necessary for future work my field.",
-            },
-            {
-              icon: <BrainIcon />,
-              title: "Critical Thinking",
-              description:
-                "The academic challenges I encountered necessitated the acquisition of critical thinking skills. Today, these skills continue to play a vital role in addressing the diverse problem-solving tasks required in my field.",
-            },
-            {
-              icon: <SpeechIcon />,
-              title: "Communication & Collaboration",
-              description:
-                "A vast majority of my competitive academic experiences involved working with a partner or in groups. As such, I am well aware of the importance of clear communication in fostering efficiency and collaboration.",
-            },
-          ]}
-        />
-      </ContentContainer>
-
-      <ContentContainer title="Credentials & Experience">
-        <CredentialsContainer
-          credentials={[
-            {
-              name: "BS Computer Science with specialization in Data Science",
-              year: "Ongoing"
-            },
-            {
-              name: "IC3 Digital Literacy Certification GS6 Level 1",
-              issuer: "Certiport, a Pearson VUE business",
-              year: "2024",
-              link: "https://www.credly.com/badges/7cc39191-d357-4f7e-bf3f-b0b2ef856471/public_url"
-            },
-            {
-              name: "Information Technology Specialist in Python",
-              issuer: "Certiport, a Pearson VUE business",
-              year: "2024",
-              link: "/Python_Cert.pdf"
-            },
-            {
-              name: "ITlympics - Database Systems",
-              year: "2025"
-            },
-            {
-              name: "Mission: LearnPossible - AI Hackathon",
-              year: "2025"
-            },
-            {
-              name: "Information Technology Specialist in Artificial Intelligence",
-              issuer: "Certiport, a Pearson VUE business",
-              year: "2026",
-              link: "/AI_Cert.pdf"
-            },
-          ]}
         />
       </ContentContainer>
 
@@ -201,6 +139,68 @@ function App() {
             link="https://github.com/MaharLeika18/Data-Mining---Python/blob/main/Finals_Act/Association.ipynb"
           />
         </div>
+      </ContentContainer>
+
+      <ContentContainer title="Skills and Competencies">
+        <SkillsContainer
+          skills={[
+            {
+              icon: <CalculatorIcon/>,
+              title: "Mathematical Skills",
+              description:
+                "From first grade of elementary to tenth grade of junior high, I had been the consistent champion in the division level Metrobank Math Competitions. These experiences helped develop the basic skills that will be necessary for future work my field.",
+            },
+            {
+              icon: <BrainIcon />,
+              title: "Critical Thinking",
+              description:
+                "The academic challenges I encountered necessitated the acquisition of critical thinking skills. Today, these skills continue to play a vital role in addressing the diverse problem-solving tasks required in my field.",
+            },
+            {
+              icon: <SpeechIcon />,
+              title: "Communication & Collaboration",
+              description:
+                "A vast majority of my competitive academic experiences involved working with a partner or in groups. As such, I am well aware of the importance of clear communication in fostering efficiency and collaboration.",
+            },
+          ]}
+        />
+      </ContentContainer>
+
+      <ContentContainer title="Credentials & Experience">
+        <CredentialsContainer
+          credentials={[
+            {
+              name: "BS Computer Science with specialization in Data Science",
+              year: "Ongoing"
+            },
+            {
+              name: "IC3 Digital Literacy Certification GS6 Level 1",
+              issuer: "Certiport, a Pearson VUE business",
+              year: "2024",
+              link: "https://www.credly.com/badges/7cc39191-d357-4f7e-bf3f-b0b2ef856471/public_url"
+            },
+            {
+              name: "Information Technology Specialist in Python",
+              issuer: "Certiport, a Pearson VUE business",
+              year: "2024",
+              link: "/Python_Cert.pdf"
+            },
+            {
+              name: "ITlympics - Database Systems",
+              year: "2025"
+            },
+            {
+              name: "Mission: LearnPossible - AI Hackathon",
+              year: "2025"
+            },
+            {
+              name: "Information Technology Specialist in Artificial Intelligence",
+              issuer: "Certiport, a Pearson VUE business",
+              year: "2026",
+              link: "/AI_Cert.pdf"
+            },
+          ]}
+        />
       </ContentContainer>
 
       <ContentContainer title="Career Goals">

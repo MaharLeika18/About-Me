@@ -171,10 +171,10 @@ function App() {
             link="https://github.com/MaharLeika18/DataViz_Activities/blob/main/Final%20Project/app.py"
           />
           <ProjectContainer
-            title="Data Analysis on Sales Data"
-            description="A project the takes sample sales data and performs basic data cleaning, analysis, and visualization."
-            stack={["Python", "Jupyter Notebooks"]}
-            link="https://github.com/MaharLeika18/DataViz_Activities/blob/main/Lesson%204/DV_Act4_V1.ipynb"
+            title="Weather-Sales Cluster Analysis Dashboard"
+            description="A dashboard that performs cluster analysis on sample sales data and visualizes the weather and sales data. Interactive slicers allow for filtering of categorical data to better investigate the relationship between weather conditions and product sales."
+            stack={["Python", "Jupyter Notebooks", "PowerBI"]}
+            link="https://cdn.discordapp.com/attachments/1217710283275894836/1534110370354954250/image.png?ex=6a72ef1e&is=6a719d9e&hm=c6db1305d52680292864c4f7fe329883ecc2fcb9d190053c7dda32a187316162"
           />
           <ProjectContainer
             title="Simple Moving Average on Sales Data"

@@ -25,26 +25,111 @@
   overflow-y: scroll;
 } */
 
-/* .crt-anchor-word { 
-  font-family: 'Courier New', courier, monospace; 
-  font-size: 14px; 
-  line-height: 1.5; 
-  text-shadow: 0 0 4px #d0fc7e, 0 0 6px #d0fc7e; 
-  color: #d0fc7e; 
-  display: inline-block; 
-  cursor: pointer; 
-  text-decoration: none; 
-  transition: color 120ms ease, transform 80ms ease; 
-} 
+/* Theme variables applied on the terminal root */
+.crt-terminal {
+  --crt-bg: #000000;                   /* flat black, no gradient */
+  --crt-frame-border: 1px solid #4d4d4d;
+  --crt-main-color: #c0c0c0;           /* classic cmd light-gray text */
+  --crt-glow: none;                    /* no phosphor glow */
+  --crt-secondary: #000000;            /* e.g. prompt / button text on hover */
+  --crt-font-family: 'Consolas', 'Lucida Console', 'Courier New', monospace;
+  --crt-font-size: 16px;
+}
 
-.crt-anchor-word:hover { 
-  color: #defda5;  
-} 
+.terminal-module_terminal__4qfYI {
+  font-family: 'PerfectDOS', 'Consolas', 'Lucida Console', 'Courier New', monospace !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  text-shadow: none !important;
+  color: #c0c0c0 !important;
+  background: #000000 !important;
+  border: 1px solid #4d4d4d !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-font-smoothing: none !important;
+}
 
-.crt-anchor-word:focus { 
-  outline: 3px solid 
-  rgba(208, 252, 126, 0.18); 
-  outline-offset: 2px; 
-  border-radius: 2px; 
-} */
+/* Terminal frame / container */
+.crt-terminal {
+  display: block; /* label -> block */
+  background: var(--crt-bg);
+  border: var(--crt-frame-border);
+  border-radius: 0;                    /* hard edges, no rounding */
+  box-shadow: none;                    /* no drop shadow / inset glow */
+  padding: 14px; /* outer padding around the terminal content */
+}
 
+/* Overflow container and screen — tweak padding/margins if needed */
+.crt-terminal .crt-terminal__overflow-container {
+  padding: 8px;
+  border-radius: 0;
+}
+
+/* Text words (affects all printed text by default) */
+.crt-terminal .crt-text-word,
+.crt-terminal .crt-command-word,
+.crt-terminal .crt-anchor-word,
+.crt-terminal .crt-button-word {
+  font-family: var(--crt-font-family);
+  font-size: var(--crt-font-size);
+  line-height: 1.2;                    /* tighter, non-CRT spacing */
+  color: var(--crt-main-color) !important;
+  text-shadow: none !important;        /* no glow effect */
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  transition: none;                    /* cmd had no hover animation */
+}
+
+/* Anchor (links) styling */
+.crt-terminal .crt-anchor-word {
+  color: #ffffff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* .crt-terminal .crt-anchor-word::before { content: '['; }
+.crt-terminal .crt-anchor-word::after { content: ']'; } */
+
+.crt-terminal .crt-anchor-word:hover,
+.crt-terminal .crt-anchor-word:focus {
+  background-color: #c0c0c0;
+  color: #000000;                      /* inverted colors on hover, like a selected menu item */
+  text-decoration: none;
+  outline: none;
+}
+
+/* Buttons */
+.crt-terminal .crt-button-word {
+  border-color: #4d4d4d;
+  background: transparent;
+}
+.crt-terminal .crt-button-word:hover {
+  background: var(--crt-main-color);
+  color: var(--crt-secondary);
+}
+
+/* Command line / prompt tweaks (if you want a different prompt color) */
+.crt-terminal .crt-command-word {
+  color: #ffffff;                      /* cmd prompt text often brighter white */
+}
+
+/* Optional: blinking block cursor, cmd-style */
+.crt-terminal .crt-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  background-color: var(--crt-main-color);
+  animation: crt-blink 1s steps(1) infinite;
+  vertical-align: text-bottom;
+}
+@keyframes crt-blink {
+  50% { opacity: 0; }
+}
+
+.character-module_characterSelected__axWlO {
+  display: inline-block !important;
+  width: 0.6em !important;
+  height: 1em !important;
+  background-color: var(--crt-main-color) !important;
+  animation: crt-blink 1s steps(1) infinite !important;
+  vertical-align: text-bottom !important;
+}

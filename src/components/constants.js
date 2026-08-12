@@ -4,331 +4,377 @@ const t = (text) => ({ text });
 const a = (text, href) => ({ text, href });
 
 export const bannerText = `
-/*
-==============================================================================
- DEVELOPER PORTFOLIO TERMINAL SYSTEM V5.7  
+;===============================================================================
+;  DEVELOPER PORTFOLIO MODEL
+;-------------------------------------------------------------------------------
+;  PROGRAM  : DeveloperPortfolio.lsp
+;  AUTHOR   : Louezethe Ian Ilicir N. Saldua
+;  VERSION  : 5.7
+;
+;  PURPOSE
+;  -------
+;  This program constructs a developer profile by training a model on a
+;  collection of personal, technical, academic, and professional datasets.
+;
+;  After training is complete, the program evaluates the resulting model
+;  and generates a collection of projects representing the developer's
+;  technical work and experience.
+;
+;  DATASETS
+;  --------
+;  [01] BACKGROUND
+;  [02] SKILLS
+;  [03] CREDENTIALS
+;
+;  OUTPUT
+;  ------
+;  GENERATED PROJECT PORTFOLIO
+;
+;===============================================================================
 
- PURPOSE:
- The program DeveloperPortfolio implements an application that simulates the
- developer's background, skills, and experience to predict the projects they 
- have contributed to.
+@ECHO OFF
+REM INITIALIZING DEVELOPER MODEL...
+REM CHECKING TRAINING DATASETS...
 
- AUTHOR:
- Louezethe N. Saldua
-
- SYSTEM:
- CRT_PORTFOLIO_OS
-==============================================================================
-*/`
-
-export const bootText = `                                                                                  
-LLLLLLLLLLL                     SSSSSSSSSSSSSSS 
-L:::::::::L                   SS:::::::::::::::S
-L:::::::::L                  S:::::SSSSSS::::::S
-LL:::::::LL                  S:::::S     SSSSSSS
-  L:::::L                    S:::::S            
-  L:::::L                    S:::::S            
-  L:::::L                     S::::SSSS         
-  L:::::L                      SS::::::SSSSS    
-  L:::::L                        SSS::::::::SS  
-  L:::::L                           SSSSSS::::S 
-  L:::::L                                S:::::S
-  L:::::L         LLLLLL                 S:::::S
-LL:::::::LLLLLLLLL:::::L     SSSSSSS     S:::::S
-L::::::::::::::::::::::L     S::::::SSSSSS:::::S
-L::::::::::::::::::::::L     S:::::::::::::::SS 
-LLLLLLLLLLLLLLLLLLLLLLLL      SSSSSSSSSSSSSSS   
-
-
-DeveloperPortfolio.exe v5.7
-Copyright (C) 2026 Louezethe Ian Ilicir N. Saldua
-
-Initializing runtime...
+MODEL STATUS.................... [UNTRAINED]
+DATASETS AVAILABLE............... [3]
+INFERENCE ENGINE................ [READY]
+OUTPUT BUFFER.................... [EMPTY]
 `
 
 export const initText = `
-DeveloperPortfolio.exe initialized.
+;-------------------------------------------------------------------------------
+;  INITIALIZATION COMPLETE
+;-------------------------------------------------------------------------------
+;
+;  Training sequence initialized.
+;  The following datasets will be provided to the model sequentially.
+;
+;  NAVIGATION
+;  ----------
+;  Y, YES, NEXT        Continue to next step
+;  N, NO, BACK         Go back to previous step 
+;  0 - 6               Jump to selected step
+;
+;  PROGRAM CONTROL
+;  ---------------
+;  START               Restart DeveloperPortfolio.exe
+;  END                 Execute developer model inference immediately
+;  
+;-------------------------------------------------------------------------------
 
-/*
-===============================================================================================================
- TERMINAL COMMAND REFERENCE
----------------------------------------------------------------------------------------------------------------
-
- Navigation
- Y, YES, NEXT        Continue to next step
- N, NO, BACK         Go back to previous step 
- 0 - 6               Jump to selected step
-
- Program Control
- START               Restart DeveloperPortfolio.exe
- END                 Execute inference immediately
-
-===============================================================================================================
-*/
-
-Model status...............UNTRAINED
-Training datasets..........0/4
-
-Ready for dataset input.
+TRAINING DATASETS............... 0/3
+MODEL STATUS.................... UNTRAINED
 `;
 
 // Build a container for profile picture; either onHover popup or printed image
 
 export const backgroundText = `
-/*
-===============================================================================================================
- DEVELOPER PROFILE AND PERSONAL METADATA
----------------------------------------------------------------------------------------------------------------
- LEGAL NAME:
- Louezethe Ian Ilicir N. Saldua
-
- PREFERRED IDENTIFIER:
- "Loue"
-
- PROFILE:
-
- Computer scientist from the University of Perpetual Help System DALTA - Molino.
-
- Raised in Negros before relocating to Cavite for higher education. Exposure to the internet at a young
- age shaped a lasting fascination with technology, programming, and digital communities. Personal
- interests and humor draw heavily from niche western online culture, fostering an appreciation for the
- unconventional, experimental, and unapologetically nerdy.
-===============================================================================================================
-*/
-
+;-------------------------------------------------------------------------------
+;  DATASET [01/03] : BACKGROUND
+;-------------------------------------------------------------------------------
+;
+;  This dataset contains information used to establish the identity and
+;  personal context of the developer.
+;
+;  
+;  NAME............................Louezethe Ian Ilicir N. Saldua
+;  PREFERRED NAME..................Loue
+;  FIELD...........................Computer Science
+;  SPECIALIZATION..................Data Science
+;  INSTITUTION.....................University of Perpetual Help System DALTA - MOL
+;  CURRENT LOCATION................Cavite
+;  
+;  INTEREST PROFILE
+;  ----------------
+;  Computer Science
+;  Technology
+;  Internet Culture
+;  Western Online Pop Culture
+;  Weird / Nerdy Things
+;  
+;-------------------------------------------------------------------------------
+;  BACKGROUND DATASET LOADED
+;-------------------------------------------------------------------------------
 `;
 
 export const skillsText = `
-/*
-===============================================================================================================
- DEVELOPER TOOLCHAIN INVENTORY
----------------------------------------------------------------------------------------------------------------
- STATUS      MODULE                                CATEGORY
-===============================================================================================================
- [LOADED]    Python                                Programming Language
- [LOADED]    Java                                  Programming Language
- [LOADED]    C                                     Programming Language
- [LOADED]    C++                                   Programming Language
- [LOADED]    Assembly x86                          Low-Level Programming
+;-------------------------------------------------------------------------------
+;  DATASET [02/03] : SKILLS
+;-------------------------------------------------------------------------------
+;
+;  This dataset contains the developer's technical capabilities.
+;
+;  SKILL GROUPS:
+;  ----------------
+;  
+;  [L] PROGRAMMING LANGUAGES
+;      Python
+;      Java
+;      C
+;      C++
+;      JavaScript
+;      Assembly x86
+;  
+;  [W] WEB TECHNOLOGIES
+;      HTML
+;      CSS
+;      React
+;  
+;  [D] DATABASE SYSTEMS
+;      MySQL
+;      MariaDB
+;      MongoDB
+;      NoSQL
+;  
+;  [T] DEVELOPMENT TOOLS
+;      Git
+;      bash
+;      XAMPP
+;  
+;  [A] ANALYSIS / DATA SCIENCE
+;      RapidMiner
+;      Power BI
+;      Jupyter Notebooks
+;  
+;-------------------------------------------------------------------------------
+;  SKILL VECTOR GENERATED
+;-------------------------------------------------------------------------------
 
- [LOADED]    JavaScript                            Web Development
- [LOADED]    HTML                                  Web Development
- [LOADED]    CSS                                   Web Development
- [LOADED]    React                                 Front-End Framework
-
- [LOADED]    MySQL                                 Relational Database
- [LOADED]    MariaDB                               Relational Database
- [LOADED]    MongoDB                               NoSQL Database
- [LOADED]    NoSQL                                 Database Paradigm
-
- [LOADED]    Git                                   Version Control
- [LOADED]    bash                                  Shell Environment
- [LOADED]    XAMPP                                 Local Development Stack
- [LOADED]    Jupyter Notebooks                     Data Science Environment
- [LOADED]    RapidMiner                            Data Science Environment
- [LOADED]    Power BI                              Business Intelligence
-===============================================================================================================
- 19 MODULES LOADED
-*/`;
+LANGUAGE_VECTOR................ [OK]
+WEB_VECTOR..................... [OK]
+DATABASE_VECTOR................ [OK]
+TOOL_VECTOR.................... [OK]
+DATA_VECTOR.................... [OK]
+`;
 
 export const credsText = [
   [{ text: `
-/*
-===============================================================================================================
- DEVELOPER VERIFIED CREDENTIALS 
-===============================================================================================================
-
-ACADEMIC QUALIFICATIONS
----------------------------------------------------------------------------------------------------------------
-[ DEGREE ]  BS Computer Science
-            Specialization: Data Science
-
-CERTIFICATIONS
----------------------------------------------------------------------------------------------------------------
-`}],
-  [{ text: '[ CERT ]    IC3 Digital Literacy Certification (GS6 Level 1)              '}, { text: '[VERIFY]', href: 'https://www.credly.com/badges/7cc39191-d357-4f7e-bf3f-b0b2ef856471/public_url'}],
-  [{ text: '[ CERT ]    Information Technology Specialist — Python                    '}, { text: '[VERIFY]', href: 'https://www.certiport.com/portal/Pages/PrintTranscriptInfo.aspx?action=Cert&id=471&cvid=Z8IegRbS7LsmYh7jg5bOYA=='}],
-  [{ text: '[ CERT ]    Information Technology Specialist — Artificial Intelligence   '}, { text: '[VERIFY]', href: 'https://www.certiport.com/portal/Pages/PrintTranscriptInfo.aspx?action=Cert&id=476&cvid=XN0/TOomI8+cSGnFzPrH9Q=='}],
+;-------------------------------------------------------------------------------
+;  DATASET [03/03] : CREDENTIALS
+;-------------------------------------------------------------------------------
+;  
+;  This dataset contains verified academic achievements, certifications,
+;  competitions, workshops, and other professional experiences.
+;
+;  [ACADEMIC]
+;  BS Computer Science
+;  Specialization: Data Science
+;  STATUS.........................VERIFIED
+;
+;  [CERT]
+;  IC3 Digital Literacy Certification GS6 Level 1
+;  STATUS.........................VERIFIED`}],
+  [{ text: ';  DIGITAL BADGE..................'}, { text: '[VIEW]', href: 'https://www.credly.com/badges/7cc39191-d357-4f7e-bf3f-b0b2ef856471/public_url'}],
   [{ text: `
-
-EXPERIENCE
----------------------------------------------------------------------------------------------------------------
-[ EVENT ]   Metrobank-MTAP-DepEd Math Challenge (MMC)
-[ EVENT ]   ITOlympics — Database Systems
-[ EVENT ]   Mission: LearnPossible — AI Hackathon
-
-===============================================================================================================
-  Verified Records : 7
-  Badge Verification : AVAILABLE
-*/
-
-Training complete.
-Model accuracy........100%
+;
+;  [CERT]
+;  Information Technology Specialist in Python
+;  STATUS........................ VERIFIED`}],
+  [{ text: ';  DIGITAL BADGE..................'}, { text: '[VIEW]', href: 'https://www.certiport.com/portal/Pages/PrintTranscriptInfo.aspx?action=Cert&id=471&cvid=Z8IegRbS7LsmYh7jg5bOYA=='}],
+  [{ text: `
+;
+;  [CERT]
+;  Information Technology Specialist in Artificial Intelligence
+;  STATUS........................ VERIFIED`}],
+  [{ text: ';  DIGITAL BADGE..................'}, { text: '[VIEW]', href: 'https://www.certiport.com/portal/Pages/PrintTranscriptInfo.aspx?action=Cert&id=476&cvid=XN0/TOomI8+cSGnFzPrH9Q=='}],
+  [{ text: `
+;  
+;  [COMPETITION]
+;  Metrobank-MTAP-DepEd Math Challenge
+;  STATUS........................ RECORDED
+;  
+;  [COMPETITION]
+;  ITOlympics - Database Systems
+;  STATUS........................ RECORDED
+;  
+;  [HACKATHON]
+;  Mission: LearnPossible - AI Hackathon
+;  STATUS........................ RECORDED
+;  
+;-------------------------------------------------------------------------------
+;  CREDENTIAL VERIFICATION COMPLETE
+;-------------------------------------------------------------------------------
 `}],
 ];
 
 export const projectsText = [
   [{ text: `
-===============================================================================================================
- GENERATED PORTFOLIO
----------------------------------------------------------------------------------------------------------------
- The following repositories best represent the trained developer model.
-===============================================================================================================
+;===============================================================================
+;  INFERENCE ENGINE
+;===============================================================================
+;
+;  The developer model has completed training.
+;
+;  The program will now evaluate the learned developer profile and generate
+;  a collection of projects representative of the developer's work.
+;
+;===============================================================================
 
-===============================================================================================================
- [001] SenyaSabi
----------------------------------------------------------------------------------------------------------------
- TYPE        : Computer Vision | Machine Learning | Educational Technology
-
- SUMMARY     : Interactive Filipino Sign Language learning application that uses computer vision
-               to recognize hand signs through a webcam and evaluate signing accuracy in real time.
-
- OUTPUT      : Gesture Recognition
- STATUS      : ONGOING
-
-`}],
-  [{ text: ' ACTIONS     : '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/Richalene/Senyasabi_V1'}],
+;===============================================================================
+;  PROJECT RECORD [01]
+;===============================================================================
+;  
+;  NAME........................ SenyaSabi
+;  TYPE........................ COMPUTER VISION | INTERACTIVE LEARNING
+;  
+;  DESCRIPTION
+;  -----------
+;  Interactive Filipino Sign Language learning application using computer vision
+;  to recognize signs and evaluate signing accuracy.
+;  `}],
+  [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/Richalene/Senyasabi_V1'}],
   [{ text: `
-===============================================================================================================
+;  STATUS...................... ONGOING
+;  
+;===============================================================================
 
-===============================================================================================================
- [002] Auto-ComPAnIon
----------------------------------------------------------------------------------------------------------------
- TYPE        : Inventory Management | Business Intelligence
 
- SUMMARY     : Inventory management platform for automotive supplies featuring predictive analytics
-               for inventory flow, reorder points, ROI, CAGR, and sales forecasting.
-
- OUTPUT      : Business Decision Support
- STATUS      : COMPLETE
-
-`}],
-  [{ text: ' ACTIONS     : '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/Auto-ComPAnIon/tree/main'}],
+;===============================================================================
+;  PROJECT RECORD [02]
+;===============================================================================
+;  
+;  NAME........................ Auto-ComPAnIon
+;  TYPE........................ INVENTORY MANAGEMENT | BUSINESS INTELLIGENCE
+;  
+;  DESCRIPTION
+;  -----------
+;  Inventory management platform for automotive supplies featuring predictive analytics
+;  for inventory flow, reorder points, ROI, CAGR, and sales forecasting.
+;  `}],
+  [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/Auto-ComPAnIon/tree/main'}],
   [{ text: `
-===============================================================================================================
+;  STATUS...................... COMPLETE
+;  
+;===============================================================================
 
-===============================================================================================================
- [003] CounciLog
----------------------------------------------------------------------------------------------------------------
- TYPE        : Project Management
 
- SUMMARY     : Team collaboration platform for managing documents, assigning work, scheduling
-               tasks, and tracking project progress.
-
- OUTPUT      : Workflow Optimization
- STATUS      : COMPLETE
-
-`}],
-  [{ text: ' ACTIONS     : '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/Task-and-Document-Manager/tree/fullstack-vibed5.1'}],
+;===============================================================================
+;  PROJECT RECORD [03]
+;===============================================================================
+;  
+;  NAME........................ CounciLog
+;  TYPE........................ PROJECT MANAGEMENT | WORKFLOW OPTIMIZATION
+;  
+;  DESCRIPTION
+;  -----------
+;  Team collaboration platform for managing documents, assigning work, scheduling
+;  tasks, and tracking project progress.
+;  `}],
+  [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/Task-and-Document-Manager/tree/fullstack-vibed5.1'}],
   [{ text: `
-===============================================================================================================
+;  STATUS...................... COMPLETE
+;  
+;===============================================================================
 
-===============================================================================================================
- [004] CineArchive
----------------------------------------------------------------------------------------------------------------
- TYPE        : Web Application | Local Database
-
- SUMMARY     : Personal movie database with watch history, watchlist management, and user logging
-               capabilities.
-
- OUTPUT      : Media Collection Management
- STATUS      : COMPLETE
-
-`}],
-
-  [{ text: ' ACTIONS     : '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/CineArchive'}],
+;===============================================================================
+;  PROJECT RECORD [03]
+;===============================================================================
+;  
+;  NAME........................ CineArchive
+;  TYPE........................ MEDIA COLLECTION MANAGEMENT | LOCAL DATABASE
+;  
+;  DESCRIPTION
+;  -----------
+;  Personal movie database with watch history, watchlist management, and user logging
+;  capabilities.
+;  `}],
+  [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/CineArchive'}],
   [{ text: `
-===============================================================================================================
+;  STATUS...................... COMPLETE
+;  
+;===============================================================================
 
-===============================================================================================================
- [005] PagePal
----------------------------------------------------------------------------------------------------------------
- TYPE        : Browser Extension
 
- SUMMARY     : Reading accessibility extension that applies a smooth two-color gradient to text,
-               helping readers maintain visual line tracking.
-
- OUTPUT      : Reading Assistance
- STATUS      : COMPLETE
-
-`}],
-  [{ text: ' ACTIONS     : '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/'}],
+;===============================================================================
+;  PROJECT RECORD [05]
+;===============================================================================
+;  
+;  NAME........................ PagePal
+;  TYPE........................ BROWSER EXTENSION | READING ASSISTANCE
+;  
+;  DESCRIPTION
+;  -----------
+;  Reading accessibility extension that applies a smooth two-color gradient to text,
+;  helping readers maintain visual line tracking.
+;  `}],
+  [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/'}],
   [{ text: `
-===============================================================================================================
+;  STATUS...................... COMPLETE
+;  
+;===============================================================================
 
-===============================================================================================================
- [006] A.R.P.S.
----------------------------------------------------------------------------------------------------------------
- TYPE        : Game Development
 
- SUMMARY     : Expanded implementation of Rock Paper Scissors featuring seventeen additional
-               objects with unique win, loss, and tie relationships.
-
- OUTPUT      : Interactive Strategy Game
- STATUS      : COMPLETE
-
-`}],
- 
-  [{ text: ' ACTIONS     : '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/Alexander040105/arps-godot'}],
+;===============================================================================
+;  PROJECT RECORD [06]
+;===============================================================================
+;  
+;  NAME........................ A.R.P.S.
+;  TYPE........................ GAME DEVELOPMENT | INTERACTIVE STRATEGY GAME
+;  
+;  DESCRIPTION
+;  -----------
+;  Expanded implementation of Rock Paper Scissors featuring seventeen additional
+;  objects with unique win, loss, and tie relationships.
+;  `}], 
+  [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/Alexander040105/arps-godot'}],
   [{ text: `
-===============================================================================================================
+;  STATUS...................... COMPLETE
+;  
+;===============================================================================
 `}],
 ];
 
 export const closingText = [
   [{ text: `
-===============================================================================================================
- MODEL OUTPUT
----------------------------------------------------------------------------------------------------------------
-
- Name...............Louezethe Ian Ilicir N. Saldua
- Status.............Available for opportunities
- Confidence.........99.57%
-
+;-------------------------------------------------------------------------------
+;  MODEL OUTPUT
+;-------------------------------------------------------------------------------
+;
+;  Name...............Louezethe Ian Ilicir N. Saldua
+;  Status.............Available for opportunities
+;  Confidence.........99.57%
+;
 `}],
-  [{ text: ' Repository.........'}, { text: 'github.com/MaharLeika18', href: 'https://github.com/MaharLeika18'}],
-  [{ text: ' Professional.......'}, { text: 'linkedin.com/in/louezethe-saldua-3644902a9/', href: 'https://www.linkedin.com/in/louezethe-saldua-3644902a9/'}],
-  [{ text: ' Communication......'}, { text: 'louezethesaldua@gmail.com', href: 'mailto:louezethesaldua@gmail.com'}],
+  [{ text: ';  Repository.........'}, { text: 'github.com/MaharLeika18', href: 'https://github.com/MaharLeika18'}],
+  [{ text: ';  Professional.......'}, { text: 'linkedin.com/in/louezethe-saldua-3644902a9/', href: 'https://www.linkedin.com/in/louezethe-saldua-3644902a9/'}],
+  [{ text: ';  Communication......'}, { text: 'louezethesaldua@gmail.com', href: 'mailto:louezethesaldua@gmail.com'}],
   [{ text: `
-
-===============================================================================================================
-`}],
+;===============================================================================
+;  END OF PROGRAM
+;===============================================================================`}],
 ];
-
-export const easterEgg = `
-
-`
 
 export const sections = [
   {
     id: 'BootUp',
     lines: [[{ text: bannerText }]],
-    prompt: ' Execute DeveloperPortfolio.exe? Y/N',
+    prompt: ' Initialize developer model training sequence? Y/N',
   },
   {
     id: 'Initialization',
     lines: [[{ text: initText }]],
-    prompt: ' Feed training dataset [1/4] "Background" into developer model? Y/N',
+    prompt: ' Feed training dataset [1/3] "Background" into developer model? Y/N',
   },
   {
     id: 'Background',
     lines: [[{ text: backgroundText }]],
-    prompt: ' Background dataset loaded successfully.\nFeed training dataset [2/4] "Skills" into developer model? Y/N',
+    prompt: ' Background dataset loaded successfully.\nFeed training dataset [2/3] "Skills" into developer model? Y/N',
   },
   {
     id: 'Skills',
     lines: [[{ text: skillsText }]],
-    prompt: ' Feed training dataset [3/4] "Credentials" into developer model? Y/N',
+    prompt: ' Skills dataset loaded successfully.\nFeed training dataset [3/3] "Credentials" into developer model? Y/N',
   },
   {
     id: 'Credentials',
     lines: credsText,
-    prompt: ' Generate project portfolio from trained developer model? Y/N',
+    prompt: ' Credentials dataset loaded successfully.\nGenerate project portfolio from trained developer model? Y/N',
   },
   {
     id: 'Projects',
     lines: projectsText,
-    prompt: ' Perform training cleanup and metadata analysis? Y/N',
+    prompt: ' Inference complete. Perform training cleanup and metadata analysis? Y/N',
   },
   {
     id: 'Conclusion',
@@ -337,69 +383,3 @@ export const sections = [
   }
 ];
 
-
-export const ascii = `
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%=......+-:-+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+..................*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:......................+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-...............:..........=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@................:-............@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#...............+*##+-...........%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%.............=*#%%%###*:..........@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@............+#%%%%%%%%##*=..........@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:.........:##%%%%@@%@%%%###+.........:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#.........=#%%%%@@@@@@%%%%##**:........=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:........*#%%%%@@@@@@@@@@%%%#*=:........%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#........==+**#%@@@@@@@@@@#-:---.........:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:.......:-**#%*+**##@@@%%###%%##*=........#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.......-**#%%%#*#%%%+@@#*%@%-.-:=+=.......=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%.......=##+=++:=%*%#=%%*=%######**+=......:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%.......*+%%%%%%%%%%*#%%#**%%%%%%%###+......*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%......-#%*%%%%%@@@%%#%%#**+@@@@@%**##......:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#......=%%%%%%%%@@@%#%%@@%*#@@@@%%%###.......%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+......=%%%%@@@@@@@%%#%@%*%##@@@%%####.......+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:......:#%%%@@@@@@@%%%%@@%#%%%%%%%###*.......=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@:.......%%%%%%%%%%%%####***#####%%###+.......*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@=.......+%%%%%%%*-###@%##%#%+=##%###*.......:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-.......#%%%@%%%#+**+*+*+*+*#%%%###:......=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+......=#%%%@@%%%%%####%%%%%%%##*=......+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%......+%%%@%@@@@@@@@@%@%*#%##*=.......@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+.......#%%%%%%%%@@@@%@%####*........*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+......****##%%%%%%%%%#**+*+......*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%..-%##%%%%%%%%%%########*=*...%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%-@+#%%%%%%%@@@@@%%##%%#*:@@=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+%@@@@@@@@@@@@%%%%%%**@@@=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%@@@@@@@@@@@%%%%%%@@@@@+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@%%%@@@@@-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-#@@@@@@%@@@@@@@@@@@@@%@@@@@@@+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%.%@@@@@@@@@@@@@@@@@@@%%@@@@@@@-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@.-@@@@@@@@%@@@@@@@@@@%@@@@@@@@-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@**##@@@@@@:.:##%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%##+...**:.@@@*+:::+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%--#@@####::+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%###=..@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%%=#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%#+-:@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#%:...%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%=#+:-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@%*%#*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##%%#%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@##%%###@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*-.::-:-+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%+:=-+=-::%%@@@@@@@@@@@#+*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%:.=::-=:=%@@@@@@@@@@@@@@@@@@@@@@@@@@@%-==#@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%:...::-.*%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*.:::==::%%%%@@@@@@@@@@@@@@@@@@@%#*%%@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@+=::--..%%%@@@@@@@@@@@@@@@@@@#@@@@@@%%@@@#@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@%@@@@@@@@@@@@@@@@@@@@@@%@@@+-*@%@@@@@@@@@@@@@@@@@@@@@@@@
-`

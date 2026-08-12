@@ -3,6 +3,7 @@ import {
   Terminal, useEventQueue, textLine, textWord, commandWord, commandLine, anchorWord 
 } from 'crt-terminal';
 import './components/terminal-wrapper.css';
+import './App.css'
 import { 
   bannerText, 
   // bootText,
@@ -12,10 +13,10 @@ import {
   credsText, 
   projectsText, 
   closingText, 
-  easterEgg,
-  ascii,
   sections 
 } from './components/constants';
+import { MenuList, MenuListItem, Separator, styleReset } from 'react95';
+import { createGlobalStyle, ThemeProvider } from 'styled-components';
 
 const defaultPrinter = { printerSpeed: 20, charactersPerTick: 5 };
 const fastPrinter = { printerSpeed: 7, charactersPerTick: 10 };
@@ -67,7 +68,7 @@ export default function App() {
       return;
     }
 
-    print([...sec.lines.map(buildLine), commandLine({ words: [commandWord({ characters: sec.prompt, prompt: '>' })], }),
+    print([...sec.lines.map(buildLine), commandLine({ words: [commandWord({ characters: sec.prompt, prompt: 'LISP>' })], }),
   ]);
   };
 
@@ -163,9 +164,8 @@ export default function App() {
     return;
   };
 
-  // Find an asset to decorate the outside of the terminal. Something like the monitor frame of old CRTs. 
   // Customize the loading text
-  
+
 
   return (
     <div className="terminal-viewport">
@@ -177,6 +177,21 @@ export default function App() {
             charactersPerTick: printerConfig.charactersPerTick,
           }}     
           onCommand={onCommand}
+          effects={{
+            scanner: false,
+            pixels: true,
+            screenEffects: false,
+            textEffects: false
+          }}
+          prompt='$: '
+          cursorSymbol='_'
+          loader={{
+            slides:[
+              '█████░░░░░░░░░░░░░░░░░░░█ 20% loaded', 
+              '█████████████░░░░░░░░░░░█ 50% loaded',
+              '██████████████████████░░█ 90% loaded',
+            ]
+          }}
         />
       </div>
     </div>

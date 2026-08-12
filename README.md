@@ -8,12 +8,33 @@ Website sections:
 * About Section
 * Education Section
 * Skills Section
+    * Python
+    * Jupyter Notebooks
+    * MySQL
+    * MariaDB
+    * MongoDB
+    * XAMPP
+    * NoSQL
+    * Java
+    * JavaScript
+    * HTML
+    * CSS
+    * React
+    * Assembly x86
+    * C
+    * C++
+    * RapidMiner
+    * PowerBI
+    * bash
+    * Git
+
 * Credentials Section
     * BS Computer Science with specialization in Data Science
     * IC3 Digital Literacy Certification GS6 Level 1
     * Information Technology Specialist in Python
     * ITOlympics - Database Systems
     * Mission: LearnPossible - AI Hackathon 
+
 * Projects Section
     * PagePal
     * CineArchive
@@ -21,6 +42,7 @@ Website sections:
     * CounciLog
     * Auto-ComPAnIon
     * SenyaSabi
+    
 * Career Goals Section
 
 Components:

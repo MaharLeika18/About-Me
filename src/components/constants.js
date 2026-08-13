@@ -3,11 +3,75 @@ import { textLine, textWord } from "crt-terminal";
 const t = (text) => ({ text });
 const a = (text, href) => ({ text, href });
 
+import styled from 'styled-components';
+
+export const Wrapper = styled.div`
+  width: 100vw;
+  height: 100vh;
+  padding: 0;               /* remove fixed padding so 90% is truly 90% of the viewport */
+  margin: 0;
+  box-sizing: border-box;
+  background: ${({ theme }) => theme.desktopBackground};
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .window-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .close-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: -1px;
+    margin-top: -1px;
+    transform: rotateZ(45deg);
+    position: relative;
+    &:before,
+    &:after {
+      content: '';
+      position: absolute;
+      background: ${({ theme }) => theme.materialText};
+    }
+    &:before {
+      height: 100%;
+      width: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    &:after {
+      height: 3px;
+      width: 100%;
+      left: 0px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  .window {
+    width: 90vw;
+    height: 90vh;
+    max-width: 90vw;
+    max-height: 90vh;
+  }
+
+  .footer {
+    display: block;
+    margin: 0.25rem;
+    height: 31px;
+    line-height: 31px;
+    padding-left: 0.25rem;
+  }
+`;
+
 export const bannerText = `
 ;===============================================================================
 ;  DEVELOPER PORTFOLIO MODEL
 ;-------------------------------------------------------------------------------
-;  PROGRAM  : DeveloperPortfolio.lsp
+;  PROGRAM  : DeveloperPortfolio.lisp
 ;  AUTHOR   : Louezethe Ian Ilicir N. Saldua
 ;  VERSION  : 5.7
 ;
@@ -58,7 +122,7 @@ export const initText = `
 ;
 ;  PROGRAM CONTROL
 ;  ---------------
-;  START               Restart DeveloperPortfolio.exe
+;  START               Restart DeveloperPortfolio.lisp
 ;  END                 Execute developer model inference immediately
 ;  
 ;-------------------------------------------------------------------------------
@@ -82,7 +146,7 @@ export const backgroundText = `
 ;  PREFERRED NAME..................Loue
 ;  FIELD...........................Computer Science
 ;  SPECIALIZATION..................Data Science
-;  INSTITUTION.....................University of Perpetual Help System DALTA - MOL
+;  INSTITUTION.....................University of Perpetual Help System DALTA
 ;  CURRENT LOCATION................Cavite
 ;  
 ;  INTEREST PROFILE
@@ -379,7 +443,7 @@ export const sections = [
   {
     id: 'Conclusion',
     lines: closingText,
-    prompt: ' End of program reached. Terminating DeveloperPortfolio.exe'
+    prompt: ' End of program reached. Terminating DeveloperPortfolio.lisp'
   }
 ];
 

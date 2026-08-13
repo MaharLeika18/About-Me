@@ -13,10 +13,22 @@ import {
   credsText, 
   projectsText, 
   closingText, 
-  sections 
+  sections, 
+  Wrapper
 } from './components/constants';
-import { MenuList, MenuListItem, Separator, styleReset } from 'react95';
-import { createGlobalStyle, ThemeProvider } from 'styled-components';
+
+import {
+  Button,
+  Frame,
+  Toolbar,
+  Window,
+  WindowContent,
+  WindowHeader,
+} from 'react95';
+
+import { ThemeProvider } from 'styled-components';
+import original from 'react95/dist/themes/original';
+// import 'react95/dist/react95.css';
 
 const defaultPrinter = { printerSpeed: 20, charactersPerTick: 5 };
 const fastPrinter = { printerSpeed: 7, charactersPerTick: 10 };
@@ -30,14 +42,11 @@ const buildLine = (segments) =>
     ),
   });
 
-const viewRepositorys = [
-  'https://github.com/Richalene/Senyasabi_V1',
-  'https://github.com/MaharLeika18/Auto-ComPAnIon/tree/main',
-  'https://github.com/MaharLeika18/Task-and-Document-Manager/tree/fullstack-vibed5.1',
-  'https://github.com/MaharLeika18/CineArchive',
-  'https://github.com/MaharLeika18/',
-  'https://github.com/Alexander040105/arps-godot',  
-];
+function shouldForwardProp(propName) {
+  // keep standard DOM props, but block library-specific props
+  if (blockedProps.has(propName)) return false;
+  return isPropValid(propName);
+}
 
 export default function App() {
   const eventQueue = useEventQueue();
@@ -164,36 +173,52 @@ export default function App() {
     return;
   };
 
-  // Customize the loading text
-
+// Locate the text higlight color css for the crt terminal
 
   return (
-    <div className="terminal-viewport">
-      <div className="terminal-wrapper">
-        <Terminal
-          queue={eventQueue} 
-          printer={{
-            printerSpeed: printerConfig.printerSpeed,
-            charactersPerTick: printerConfig.charactersPerTick,
-          }}     
-          onCommand={onCommand}
-          effects={{
-            scanner: false,
-            pixels: true,
-            screenEffects: false,
-            textEffects: false
-          }}
-          prompt='$: '
-          cursorSymbol='_'
-          loader={{
-            slides:[
-              '█████░░░░░░░░░░░░░░░░░░░█ 20% loaded', 
-              '█████████████░░░░░░░░░░░█ 50% loaded',
-              '██████████████████████░░█ 90% loaded',
-            ]
-          }}
-        />
-      </div>
-    </div>
+    <ThemeProvider theme={original}>
+      <Wrapper>
+        <Window className="window" style={{ width: '90vw', height: '90vh' }}>
+          <WindowHeader className='window-title'>
+            <span>Cmd</span>
+            <Button>
+              <span className='close-icon' />
+            </Button>
+          </WindowHeader>
+          <WindowContent className='terminal-window-content'>
+            <div className="terminal-isolate">
+              <div className="terminal-isolate-inner">
+                <Terminal
+                  queue={eventQueue} 
+                  printer={{
+                    printerSpeed: printerConfig.printerSpeed,
+                    charactersPerTick: printerConfig.charactersPerTick,
+                  }}     
+                  onCommand={onCommand}
+                  effects={{
+                    scanner: false,
+                    pixels: false,
+                    screenEffects: false,
+                    textEffects: false
+                  }}
+                  prompt='$: '
+                  cursorSymbol='_'
+                  loader={{
+                    slides:[
+                      '█████░░░░░░░░░░░░░░░░░░░█ 20% loaded', 
+                      '██████████░░░░░░░░░░░░░░█ 40% loaded', 
+                      '██████████████████░░░░░░█ 60% loaded',
+                      '██████████████████████░░█ 90% loaded',
+                      '█████████████████████████ 100% loaded',
+                    ],
+                    loaderSpeed: 800
+                  }}
+                />
+              </div>
+            </div>
+          </WindowContent>
+        </Window>
+      </Wrapper>
+    </ThemeProvider>
   );
 }

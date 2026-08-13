@@ -1,29 +1,43 @@
-.terminal-viewport {
-  position: fixed;
-  inset: 0;
+.terminal-isolate {
+  all: initial;
   display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* .terminal-wrapper {
-  width: 90vw;
-  height: 90vh;
-  text-align: left;
-} */
-
-.terminal-wrapper { 
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  height: 100%;
-  text-align: left;
+  box-sizing: border-box;
+  /* overflow: hidden; */
 }
 
-/* .terminal-wrapper [class*="overflowContainer"] {
+.terminal-isolate-inner {
+  all: unset;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Courier New", monospace;
+  /* overflow: hidden; */
+}
+
+/* the <label> element that wraps everything */
+.terminal-module_terminal__4qfYI.crt-terminal {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  /* overflow: hidden !important; */
+}
+
+/* THE actual scroll container — this is where overflow-y should live */
+.terminal-module_overflowContainer__p2duW {
+  flex: 1;
+  min-height: 0;              /* without this, it won't respect the parent's bound and will grow instead */
+  overflow-y: scroll !important;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  overflow-y: scroll;
-} */
+  /* justify-content: flex-end; */
+}
 
 /* Theme variables applied on the terminal root */
 .crt-terminal {
@@ -32,8 +46,8 @@
   --crt-main-color: #c0c0c0;           /* classic cmd light-gray text */
   --crt-glow: none;                    /* no phosphor glow */
   --crt-secondary: #000000;            /* e.g. prompt / button text on hover */
-  --crt-font-family: 'Consolas', 'Lucida Console', 'Courier New', monospace;
-  --crt-font-size: 16px;
+  --crt-font-family: 'PerfectDOS', 'Consolas', 'Lucida Console', 'Courier New', monospace;
+  --crt-font-size: 18px;
 }
 
 .terminal-module_terminal__4qfYI {
@@ -47,6 +61,10 @@
   border-radius: 0 !important;
   box-shadow: none !important;
   -webkit-font-smoothing: none !important;
+  height: 100% !important;       
+  width: 100%;
+  box-sizing: border-box !important;
+  overflow: hidden !important;    /* let the inner overflowContainer be the only scroller */
 }
 
 /* Terminal frame / container */
@@ -59,10 +77,30 @@
   padding: 14px; /* outer padding around the terminal content */
 }
 
-/* Overflow container and screen — tweak padding/margins if needed */
-.crt-terminal .crt-terminal__overflow-container {
-  padding: 8px;
-  border-radius: 0;
+/* Make WindowContent (and Window) actually fill the .window box */
+.window {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.window .terminal-window-content {
+  flex: 1;
+  height: 93%;
+  display: flex;
+  /* overflow: hidden; */
+  padding: 5px;
+}
+
+.window-title {
+  font-family: 'PerfectDOS', 'Consolas', 'Lucida Console', 'Courier New';
+  font-size: 20px;
+  margin: 0px 3px;
+}
+
+.crt-terminal__screen,
+.crt-screen {
+  width: 100%;
 }
 
 /* Text words (affects all printed text by default) */
@@ -72,7 +110,7 @@
 .crt-terminal .crt-button-word {
   font-family: var(--crt-font-family);
   font-size: var(--crt-font-size);
-  line-height: 1.2;                    /* tighter, non-CRT spacing */
+  line-height: 1;                    /* tighter, non-CRT spacing */
   color: var(--crt-main-color) !important;
   text-shadow: none !important;        /* no glow effect */
   -webkit-font-smoothing: none;
@@ -86,13 +124,11 @@
   text-decoration: underline;
   cursor: pointer;
 }
-/* .crt-terminal .crt-anchor-word::before { content: '['; }
-.crt-terminal .crt-anchor-word::after { content: ']'; } */
 
 .crt-terminal .crt-anchor-word:hover,
 .crt-terminal .crt-anchor-word:focus {
   background-color: #c0c0c0;
-  color: #000000;                      /* inverted colors on hover, like a selected menu item */
+  color: #000000;                      
   text-decoration: none;
   outline: none;
 }
@@ -109,7 +145,7 @@
 
 /* Command line / prompt tweaks (if you want a different prompt color) */
 .crt-terminal .crt-command-word {
-  color: #ffffff;                      /* cmd prompt text often brighter white */
+  color: #ffffff;                      
 }
 
 /* Optional: blinking block cursor, cmd-style */

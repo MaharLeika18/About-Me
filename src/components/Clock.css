@@ -1,0 +1,13 @@
+.win95-clock {
+  font-family: 'MS Sans Serif', 'Consolas', 'Courier New', monospace;
+  font-size: 18px;
+  color: #000000;
+  background: transparent;
+  border: 1px solid #808080;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  padding: 3px 8px;
+  min-width: 54px;
+  text-align: center;
+  user-select: none;
+}

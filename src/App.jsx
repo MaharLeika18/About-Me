@@ -14,24 +14,53 @@ import {
   projectsText, 
   closingText, 
   sections, 
-  Wrapper
+  resoOptions,
+  Wrapper,
 } from './components/constants';
+import Clock from './components/Clock';
+import './components/Clock.css';
+import DesktopIcon from './components/DesktopIcon';
+import DesktopIconGrid from './components/DesktopIconGrid';
+import './components/DesktopIcon.css'
+
+import windowsIcon from './assets/w95_40.ico';
+import computerIcon from './assets/w2k-computer.ico';
+import networkIcon from './assets/w95_18.ico';
+import inboxIcon from './assets/w98_mailbox_world.ico';
+import recycleIcon from './assets/w95_32.ico';
+import briefcaseIcon from './assets/w98_briefcase.ico';
+// import caineIcon from './assets/caineagain.png';
+import caineIcon from './assets/8BIT_Caine_Icon_48_x_48_px.png';
+// import caineIcon from './assets/Caine_Icon_48_x_48_px.png';
+import programIcon from './assets/w95_3-1.png'
+import lispIcon from './assets/LS_Icon.png';
+import markIcon from './assets/w95_mark.ico';
+import copyIcon from './assets/Copy_16x16_4.png';
+import pasteIcon from './assets/Paste_16x16_4.png';
+import fullIcon from './assets/w95_fullscreen.ico';
+import propIcon from './assets/Props_16x16_4.png';
+import backgIcon from './assets/w95_background.png';
+import fontIcon from './assets/Font2_16x16_4.png';
 
 import {
+  AppBar,
   Button,
   Frame,
   Toolbar,
   Window,
   WindowContent,
   WindowHeader,
+  Select,
+  SelectNative,
+  Separator
 } from 'react95';
 
 import { ThemeProvider } from 'styled-components';
 import original from 'react95/dist/themes/original';
-// import 'react95/dist/react95.css';
 
 const defaultPrinter = { printerSpeed: 20, charactersPerTick: 5 };
 const fastPrinter = { printerSpeed: 7, charactersPerTick: 10 };
+const options = resoOptions;
 
 const buildLine = (segments) =>
   textLine({
@@ -41,12 +70,6 @@ const buildLine = (segments) =>
         : textWord({ characters: seg.text })
     ),
   });
-
-function shouldForwardProp(propName) {
-  // keep standard DOM props, but block library-specific props
-  if (blockedProps.has(propName)) return false;
-  return isPropValid(propName);
-}
 
 export default function App() {
   const eventQueue = useEventQueue();
@@ -73,7 +96,7 @@ export default function App() {
     if (i === 5) {
       specialPrinting.current = true;
       setPrinterConfig(fastPrinter);
-      pendingFastPrint.current = [...sec.lines.map(buildLine), commandLine({ words: [commandWord({ characters: sec.prompt, prompt: '>' })] })];
+      pendingFastPrint.current = [...sec.lines.map(buildLine), commandLine({ words: [commandWord({ characters: sec.prompt, prompt: 'LISP>' })] })];
       return;
     }
 
@@ -177,47 +200,144 @@ export default function App() {
 
   return (
     <ThemeProvider theme={original}>
-      <Wrapper>
-        <Window className="window" style={{ width: '90vw', height: '90vh' }}>
-          <WindowHeader className='window-title'>
-            <span>Cmd</span>
-            <Button>
-              <span className='close-icon' />
-            </Button>
-          </WindowHeader>
-          <WindowContent className='terminal-window-content'>
-            <div className="terminal-isolate">
-              <div className="terminal-isolate-inner">
-                <Terminal
-                  queue={eventQueue} 
-                  printer={{
-                    printerSpeed: printerConfig.printerSpeed,
-                    charactersPerTick: printerConfig.charactersPerTick,
-                  }}     
-                  onCommand={onCommand}
-                  effects={{
-                    scanner: false,
-                    pixels: false,
-                    screenEffects: false,
-                    textEffects: false
-                  }}
-                  prompt='$: '
-                  cursorSymbol='_'
-                  loader={{
-                    slides:[
-                      '█████░░░░░░░░░░░░░░░░░░░█ 20% loaded', 
-                      '██████████░░░░░░░░░░░░░░█ 40% loaded', 
-                      '██████████████████░░░░░░█ 60% loaded',
-                      '██████████████████████░░█ 90% loaded',
-                      '█████████████████████████ 100% loaded',
-                    ],
-                    loaderSpeed: 800
-                  }}
+      <Wrapper className='wrapper'>
+        <main className='desktop-area'>
+          <DesktopIconGrid>
+            <DesktopIcon icon={computerIcon} label="My Computer" />
+            <DesktopIcon icon={networkIcon} label="Network Neighborhood" />
+            <DesktopIcon icon={inboxIcon} label="Inbox" />
+            <DesktopIcon icon={recycleIcon} label="Recycle Bin" />
+            <DesktopIcon icon={briefcaseIcon} label="My Briefcase" />
+            <DesktopIcon icon={caineIcon} label="CAINE" />
+          </DesktopIconGrid>
+
+          <Window className="window" style={{ width: '90vw', height: '90vh' }}>
+            <WindowHeader className='window-title'>
+              <div className='window-title-left'>
+                <img 
+                  src={lispIcon} 
+                  alt='LS Icon' 
+                  style={{height: '22px', marginRight: 6, display: 'inline-block', verticalAlign: 'middle'}}
                 />
+                <span>Cmd</span>
               </div>
+              <Button>
+                <span className='close-icon' />
+              </Button>
+            </WindowHeader>
+            <Toolbar>
+              <Select 
+                defaultValue={1} 
+                options={options}           
+                width={220}
+                readOnly={true}
+                style={{fontFamily: 'PerfectDOS'}}
+              />
+              <Button style={{marginLeft: 12}}>
+                <img
+                  src={markIcon}
+                  alt='Mark'
+                  style={{width: '28px', height: '28px'}}
+                />
+              </Button>
+              <Button>
+                <img
+                  src={copyIcon}
+                  alt='Copy'
+                  style={{width: '28px', height: '28px'}}
+                />
+              </Button>
+              <Button>
+                <img
+                  src={pasteIcon}
+                  alt='Paste'
+                  style={{width: '28px', height: '28px'}}
+                />
+              </Button>
+              <Button style={{marginLeft: 12}}>
+                <img
+                  src={fullIcon}
+                  alt='Fullscreen'
+                  style={{width: '28px', height: '28px'}}
+                />
+              </Button>
+              <Button style={{marginLeft: 12}}>
+                <img
+                  src={propIcon}
+                  alt='Properties'
+                  style={{width: '28px', height: '28px'}}
+                />
+              </Button>
+              <Button>
+                <img
+                  src={backgIcon}
+                  alt='Background'
+                  style={{width: '28px', height: '28px'}}
+                />
+              </Button>
+              <Button>
+                <img
+                  src={fontIcon}
+                  alt='Font'
+                  style={{width: '28px', height: '28px'}}
+                />
+              </Button>
+            </Toolbar>
+            <WindowContent className='terminal-window-content'>
+              <div className="terminal-isolate">
+                <div className="terminal-isolate-inner">
+                  <Terminal
+                    queue={eventQueue} 
+                    printer={{
+                      printerSpeed: printerConfig.printerSpeed,
+                      charactersPerTick: printerConfig.charactersPerTick,
+                    }}     
+                    onCommand={onCommand}
+                    effects={{
+                      scanner: false,
+                      pixels: false,
+                      screenEffects: false,
+                      textEffects: false
+                    }}
+                    prompt='$: '
+                    cursorSymbol='_'
+                    loader={{
+                      slides:[
+                        '█████░░░░░░░░░░░░░░░░░░░█ 20% loaded', 
+                        '██████████░░░░░░░░░░░░░░█ 40% loaded', 
+                        '██████████████████░░░░░░█ 60% loaded',
+                        '██████████████████████░░█ 90% loaded',
+                        '█████████████████████████ 100% loaded',
+                      ],
+                      loaderSpeed: 800
+                    }}
+                  />
+                </div>
+              </div>
+            </WindowContent>
+          </Window>
+        </main>
+
+        <AppBar className='app-bar'>
+          <Toolbar style={{justifyContent: 'space-between'}}>
+            <div style={{position: 'relative', display: 'inline-block'}}>
+                <Button style={{
+                  fontWeight: 'bold', 
+                  fontFamily: 'PerfectDOS',
+                  fontSize: '22px',
+                  letterSpacing: '-1.5px'                
+                }}>
+                  <img 
+                    src={windowsIcon} 
+                    alt='W95 logo' 
+                    style={{height: '20px', marginRight: 4}}
+                  />
+                  Start
+                </Button>
             </div>
-          </WindowContent>
-        </Window>
+            <Clock />
+          </Toolbar>
+        </AppBar>
       </Wrapper>
     </ThemeProvider>
   );

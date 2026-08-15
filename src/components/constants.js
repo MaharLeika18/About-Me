@@ -67,6 +67,15 @@ export const Wrapper = styled.div`
   }
 `;
 
+export const resoOptions = [
+  'Auto',
+  '4 x  6',
+  '5 x 12',
+  '6 x  8',
+  '6 x 12',
+  '7 x  12'
+].map((label, index) => ({ value: index + 1, label }));
+
 export const bannerText = `
 ;===============================================================================
 ;  DEVELOPER PORTFOLIO MODEL
@@ -100,11 +109,11 @@ export const bannerText = `
 REM INITIALIZING DEVELOPER MODEL...
 REM CHECKING TRAINING DATASETS...
 
-MODEL STATUS.................... [UNTRAINED]
-DATASETS AVAILABLE............... [3]
-INFERENCE ENGINE................ [READY]
-OUTPUT BUFFER.................... [EMPTY]
-`
+MODEL STATUS......................[UNTRAINED]
+DATASETS AVAILABLE................[3]
+INFERENCE ENGINE..................[READY]
+OUTPUT BUFFER.....................[EMPTY]
+`;
 
 export const initText = `
 ;-------------------------------------------------------------------------------
@@ -230,20 +239,17 @@ export const credsText = [
 ;  IC3 Digital Literacy Certification GS6 Level 1
 ;  STATUS.........................VERIFIED`}],
   [{ text: ';  DIGITAL BADGE..................'}, { text: '[VIEW]', href: 'https://www.credly.com/badges/7cc39191-d357-4f7e-bf3f-b0b2ef856471/public_url'}],
-  [{ text: `
-;
+  [{ text: `;
 ;  [CERT]
 ;  Information Technology Specialist in Python
 ;  STATUS........................ VERIFIED`}],
   [{ text: ';  DIGITAL BADGE..................'}, { text: '[VIEW]', href: 'https://www.certiport.com/portal/Pages/PrintTranscriptInfo.aspx?action=Cert&id=471&cvid=Z8IegRbS7LsmYh7jg5bOYA=='}],
-  [{ text: `
-;
+  [{ text: `;
 ;  [CERT]
 ;  Information Technology Specialist in Artificial Intelligence
 ;  STATUS........................ VERIFIED`}],
   [{ text: ';  DIGITAL BADGE..................'}, { text: '[VIEW]', href: 'https://www.certiport.com/portal/Pages/PrintTranscriptInfo.aspx?action=Cert&id=476&cvid=XN0/TOomI8+cSGnFzPrH9Q=='}],
-  [{ text: `
-;  
+  [{ text: `;  
 ;  [COMPETITION]
 ;  Metrobank-MTAP-DepEd Math Challenge
 ;  STATUS........................ RECORDED
@@ -288,8 +294,7 @@ export const projectsText = [
 ;  to recognize signs and evaluate signing accuracy.
 ;  `}],
   [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/Richalene/Senyasabi_V1'}],
-  [{ text: `
-;  STATUS...................... ONGOING
+  [{ text: `;  STATUS...................... ONGOING
 ;  
 ;===============================================================================
 
@@ -303,12 +308,11 @@ export const projectsText = [
 ;  
 ;  DESCRIPTION
 ;  -----------
-;  Inventory management platform for automotive supplies featuring predictive analytics
-;  for inventory flow, reorder points, ROI, CAGR, and sales forecasting.
+;  Inventory management platform for automotive supplies featuring predictive 
+;  analytics for inventory flow, ROI, CAGR, and sales forecasting.
 ;  `}],
   [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/Auto-ComPAnIon/tree/main'}],
-  [{ text: `
-;  STATUS...................... COMPLETE
+  [{ text: `;  STATUS...................... COMPLETE
 ;  
 ;===============================================================================
 
@@ -322,14 +326,14 @@ export const projectsText = [
 ;  
 ;  DESCRIPTION
 ;  -----------
-;  Team collaboration platform for managing documents, assigning work, scheduling
-;  tasks, and tracking project progress.
+;  Team collaboration platform for managing documents, assigning work, 
+;  scheduling tasks, and tracking project progress.
 ;  `}],
   [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/Task-and-Document-Manager/tree/fullstack-vibed5.1'}],
-  [{ text: `
-;  STATUS...................... COMPLETE
+  [{ text: `;  STATUS...................... COMPLETE
 ;  
 ;===============================================================================
+
 
 ;===============================================================================
 ;  PROJECT RECORD [03]
@@ -340,12 +344,11 @@ export const projectsText = [
 ;  
 ;  DESCRIPTION
 ;  -----------
-;  Personal movie database with watch history, watchlist management, and user logging
-;  capabilities.
+;  Personal movie database with watch history, watchlist management, and user 
+;  logging capabilities.
 ;  `}],
   [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/CineArchive'}],
-  [{ text: `
-;  STATUS...................... COMPLETE
+  [{ text: `;  STATUS...................... COMPLETE
 ;  
 ;===============================================================================
 
@@ -359,12 +362,11 @@ export const projectsText = [
 ;  
 ;  DESCRIPTION
 ;  -----------
-;  Reading accessibility extension that applies a smooth two-color gradient to text,
-;  helping readers maintain visual line tracking.
+;  Reading accessibility extension that applies a smooth two-color gradient to 
+;  text, helping readers maintain visual line tracking.
 ;  `}],
   [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/MaharLeika18/'}],
-  [{ text: `
-;  STATUS...................... COMPLETE
+  [{ text: `;  STATUS...................... COMPLETE
 ;  
 ;===============================================================================
 
@@ -382,8 +384,7 @@ export const projectsText = [
 ;  objects with unique win, loss, and tie relationships.
 ;  `}], 
   [{ text: ';  REPOSITORY.................. '}, { text: '[VIEW REPOSITORY]', href: 'https://github.com/Alexander040105/arps-godot'}],
-  [{ text: `
-;  STATUS...................... COMPLETE
+  [{ text: `;  STATUS...................... COMPLETE
 ;  
 ;===============================================================================
 `}],
@@ -403,8 +404,7 @@ export const closingText = [
   [{ text: ';  Repository.........'}, { text: 'github.com/MaharLeika18', href: 'https://github.com/MaharLeika18'}],
   [{ text: ';  Professional.......'}, { text: 'linkedin.com/in/louezethe-saldua-3644902a9/', href: 'https://www.linkedin.com/in/louezethe-saldua-3644902a9/'}],
   [{ text: ';  Communication......'}, { text: 'louezethesaldua@gmail.com', href: 'mailto:louezethesaldua@gmail.com'}],
-  [{ text: `
-;===============================================================================
+  [{ text: `;===============================================================================
 ;  END OF PROGRAM
 ;===============================================================================`}],
 ];
@@ -423,17 +423,17 @@ export const sections = [
   {
     id: 'Background',
     lines: [[{ text: backgroundText }]],
-    prompt: ' Background dataset loaded successfully.\nFeed training dataset [2/3] "Skills" into developer model? Y/N',
+    prompt: ' Background dataset loaded successfully.\n\nFeed training dataset [2/3] "Skills" into developer model? Y/N',
   },
   {
     id: 'Skills',
     lines: [[{ text: skillsText }]],
-    prompt: ' Skills dataset loaded successfully.\nFeed training dataset [3/3] "Credentials" into developer model? Y/N',
+    prompt: ' Skills dataset loaded successfully.\n\nFeed training dataset [3/3] "Credentials" into developer model? Y/N',
   },
   {
     id: 'Credentials',
     lines: credsText,
-    prompt: ' Credentials dataset loaded successfully.\nGenerate project portfolio from trained developer model? Y/N',
+    prompt: ' Credentials dataset loaded successfully.\n\nGenerate project portfolio from trained developer model? Y/N',
   },
   {
     id: 'Projects',

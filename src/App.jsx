@@ -196,8 +196,6 @@ export default function App() {
     return;
   };
 
-// Locate the text higlight color css for the crt terminal
-
   return (
     <ThemeProvider theme={original}>
       <Wrapper className='wrapper'>

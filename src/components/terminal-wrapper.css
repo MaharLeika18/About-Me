@@ -64,23 +64,20 @@
   /* overflow: hidden !important; */
 }
 
-/* THE actual scroll container — this is where overflow-y should live */
 .terminal-module_overflowContainer__p2duW {
   flex: 1;
-  min-height: 0;              /* without this, it won't respect the parent's bound and will grow instead */
+  min-height: 0;             
   overflow-y: scroll !important;
   display: flex;
   flex-direction: column;
-  /* justify-content: flex-end; */
 }
 
-/* Theme variables applied on the terminal root */
 .crt-terminal {
-  --crt-bg: #000000;                   /* flat black, no gradient */
+  --crt-bg: #000000;                 
   --crt-frame-border: 1px solid #4d4d4d;
-  --crt-main-color: #c0c0c0;           /* classic cmd light-gray text */
-  --crt-glow: none;                    /* no phosphor glow */
-  --crt-secondary: #000000;            /* e.g. prompt / button text on hover */
+  --crt-main-color: #c0c0c0;        
+  --crt-glow: none;                  
+  --crt-secondary: #000000;          
   --crt-font-family: 'PerfectDOS', 'Consolas', 'Lucida Console', 'Courier New', monospace;
   --crt-font-size: 18px;
 }
@@ -99,24 +96,22 @@
   height: 100% !important;       
   width: 100%;
   box-sizing: border-box !important;
-  overflow: hidden !important;    /* let the inner overflowContainer be the only scroller */
+  overflow: hidden !important;   
 }
 
 .terminal-module_terminal__4qfYI ::selection {
   background: #c0c0c0 !important;
 }
 
-/* Terminal frame / container */
 .crt-terminal {
-  display: block; /* label -> block */
+  display: block;
   background: var(--crt-bg);
   border: var(--crt-frame-border);
-  border-radius: 0;                    /* hard edges, no rounding */
-  box-shadow: none;                    /* no drop shadow / inset glow */
-  padding: 14px; /* outer padding around the terminal content */
+  border-radius: 0;                   
+  box-shadow: none;                    
+  padding: 14px; 
 }
 
-/* Make WindowContent (and Window) actually fill the .window box */
 .window {
   display: flex;
   flex-direction: column;
@@ -151,22 +146,21 @@
   width: 100%;
 }
 
-/* Text words (affects all printed text by default) */
 .crt-terminal .crt-text-word,
 .crt-terminal .crt-command-word,
 .crt-terminal .crt-anchor-word,
 .crt-terminal .crt-button-word {
   font-family: var(--crt-font-family);
   font-size: var(--crt-font-size);
-  line-height: 1;                    /* tighter, non-CRT spacing */
+  line-height: 1;                   
   color: var(--crt-main-color) !important;
-  text-shadow: none !important;        /* no glow effect */
+  text-shadow: none !important;        
   -webkit-font-smoothing: none;
   font-smooth: never;
-  transition: none;                    /* cmd had no hover animation */
+  transition: none;                  
 }
 
-/* Anchor (links) styling */
+
 .crt-terminal .crt-anchor-word {
   color: #ffffff;
   text-decoration: underline;
@@ -181,7 +175,7 @@
   outline: none;
 }
 
-/* Buttons */
+
 .crt-terminal .crt-button-word {
   border-color: #4d4d4d;
   background: transparent;
@@ -198,12 +192,10 @@
   padding: 0 5px;
 }
 
-/* Command line / prompt tweaks (if you want a different prompt color) */
 .crt-terminal .crt-command-word {
   color: #ffffff;                      
 }
 
-/* Optional: blinking block cursor, cmd-style */
 .crt-terminal .crt-cursor {
   display: inline-block;
   width: 0.6em;

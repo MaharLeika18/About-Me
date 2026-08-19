@@ -8,7 +8,7 @@ import styled from 'styled-components';
 export const Wrapper = styled.div`
   width: 100vw;
   height: 100vh;
-  padding: 0;               /* remove fixed padding so 90% is truly 90% of the viewport */
+  padding: 0;               
   margin: 0;
   box-sizing: border-box;
   background: ${({ theme }) => theme.desktopBackground};
@@ -140,7 +140,7 @@ TRAINING DATASETS............... 0/3
 MODEL STATUS.................... UNTRAINED
 `;
 
-// Build a container for profile picture; either onHover popup or printed image
+// TODO Build a container for profile picture; either onHover popup or printed image
 
 export const backgroundText = `
 ;-------------------------------------------------------------------------------

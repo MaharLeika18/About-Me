@@ -1,10 +1,7 @@
-import { textLine, textWord } from "crt-terminal";
-
-const t = (text) => ({ text });
-const a = (text, href) => ({ text, href });
-
 import styled from 'styled-components';
 
+export const defaultPrinter = { printerSpeed: 20, charactersPerTick: 5 };
+export const fastPrinter = { printerSpeed: 7, charactersPerTick: 10 };
 export const Wrapper = styled.div`
   width: 100vw;
   height: 100vh;
@@ -76,6 +73,8 @@ export const resoOptions = [
   '7 x  12'
 ].map((label, index) => ({ value: index + 1, label }));
 
+export const options = resoOptions;
+
 export const bannerText = `
 ;===============================================================================
 ;  DEVELOPER PORTFOLIO MODEL
@@ -88,7 +87,6 @@ export const bannerText = `
 ;  -------
 ;  This program constructs a developer profile by training a model on a
 ;  collection of personal, technical, academic, and professional datasets.
-;
 ;  After training is complete, the program evaluates the resulting model
 ;  and generates a collection of projects representing the developer's
 ;  technical work and experience.
@@ -105,14 +103,6 @@ export const bannerText = `
 ;
 ;===============================================================================
 
-@ECHO OFF
-REM INITIALIZING DEVELOPER MODEL...
-REM CHECKING TRAINING DATASETS...
-
-MODEL STATUS......................[UNTRAINED]
-DATASETS AVAILABLE................[3]
-INFERENCE ENGINE..................[READY]
-OUTPUT BUFFER.....................[EMPTY]
 `;
 
 export const initText = `

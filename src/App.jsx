@@ -49,12 +49,12 @@ export default function App() {
         <main className='desktop-area'>
           <DesktopIconGrid
             icons={[
-              {id:"my-computer", icon:'src/assets/icons/w2k-computer.ico', label:"My Computer"},
-              {id:"network", icon:'src/assets/icons/w95_18.ico', label:"Network Neighborhood"},
-              {id:"inbox", icon:'src/assets/icons/w98_mailbox_world.ico', label:"Inbox"},
-              {id:"recycle-bin", icon:'src/assets/icons/w95_32.ico', label:"Recycle Bin"},
-              {id:"briefcase", icon:'src/assets/icons/w98_briefcase.ico', label:"My Briefcase"},
-              {id:"caine", icon:'src/assets/images/8BIT_Caine_Icon_48_x_48_px.png', label:"CAINE"},
+              {id:"my-computer", icon:'./assets/icons/w2k-computer.ico', label:"My Computer"},
+              {id:"network", icon:'./assets/icons/w95_18.ico', label:"Network Neighborhood"},
+              {id:"inbox", icon:'./assets/icons/w98_mailbox_world.ico', label:"Inbox"},
+              {id:"recycle-bin", icon:'./assets/icons/w95_32.ico', label:"Recycle Bin"},
+              {id:"briefcase", icon:'./assets/icons/w98_briefcase.ico', label:"My Briefcase"},
+              {id:"caine", icon:'./assets/images/8BIT_Caine_Icon_48_x_48_px.png', label:"CAINE"},
             ]} 
           />
 

@@ -12,6 +12,13 @@ import './components/Clock/Clock.css';
 import DesktopIconGrid from './components/DesktopIconGrid/DesktopIconGrid.jsx';
 import './components/DesktopIcon/DesktopIcon.css'
 
+import computerIcon from './assets/icons/w2k-computer.ico';
+import networkIcon from './assets/icons/w95_18.ico';
+import inboxIcon from './assets/icons/w98_mailbox_world.ico';
+import recycleIcon from './assets/icons/w95_32.ico';
+import briefcaseIcon from './assets/icons/w98_briefcase.ico';
+import caineIcon from './assets/images/8BIT_Caine_Icon_48_x_48_px.png';
+
 // import programIcon from './assets/images/w95_3-1.png'
 import lispIcon from './assets/images/LS_Icon.png';
 import markIcon from './assets/icons/w95_mark.ico';
@@ -49,12 +56,12 @@ export default function App() {
         <main className='desktop-area'>
           <DesktopIconGrid
             icons={[
-              {id:"my-computer", icon:"./assets/icons/w2k-computer.ico", label:"My Computer"},
-              {id:"network", icon:"./assets/icons/w95_18.ico", label:"Network Neighborhood"},
-              {id:"inbox", icon:"./assets/icons/w98_mailbox_world.ico", label:"Inbox"},
-              {id:"recycle-bin", icon:"./assets/icons/w95_32.ico", label:"Recycle Bin"},
-              {id:"briefcase", icon:"./assets/icons/w98_briefcase.ico", label:"My Briefcase"},
-              {id:"caine", icon:"./assets/images/8BIT_Caine_Icon_48_x_48_px.png", label:"CAINE"},
+              {id:"my-computer", icon: computerIcon, label:"My Computer"},
+              {id:"network", icon: networkIcon, label:"Network Neighborhood"},
+              {id:"inbox", icon: inboxIcon, label:"Inbox"},
+              {id:"recycle-bin", icon: recycleIcon, label:"Recycle Bin"},
+              {id:"briefcase", icon: briefcaseIcon, label:"My Briefcase"},
+              {id:"caine", icon: caineIcon, label:"CAINE"},
             ]} 
           />
 

@@ -19,7 +19,7 @@ import recycleIcon from './assets/icons/w95_32.ico';
 import briefcaseIcon from './assets/icons/w98_briefcase.ico';
 import caineIcon from './assets/images/8BIT_Caine_Icon_48_x_48_px.png';
 
-// import programIcon from './assets/images/w95_3-1.png'
+import startIcon from './assets/icons/w95_40.ico'
 import lispIcon from './assets/images/LS_Icon.png';
 import markIcon from './assets/icons/w95_mark.ico';
 import copyIcon from './assets/images/Copy_16x16_4.png';
@@ -152,7 +152,7 @@ export default function App() {
                   letterSpacing: '-1.5px'                
                 }}>
                   <img 
-                    src={'src/assets/icons/w95_40.ico'} 
+                    src={startIcon} 
                     alt='W95 logo' 
                     style={{height: '20px', marginRight: 4}}
                   />
